@@ -1,4 +1,5 @@
-build
+# build output is committed so GitHub installs work without a build step
+# build
 
 .vscode
 
