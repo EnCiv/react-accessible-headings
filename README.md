@@ -1,3 +1,17 @@
+# @enciv/react-accessible-headings
+
+> **This is a fork of [`react-accessible-headings`](https://github.com/springload/react-accessible-headings) by [Matthew Holloway](https://github.com/matthewhollowaynz) at [Springload](https://github.com/springload). Full credit and gratitude to the original authors — this package would not exist without their work.**
+>
+> **Why fork?** The original package runs a DOM scan (`document.querySelectorAll('h1,h2,...')`) inside a `setTimeout` on every `<H>` render and every `useLevel()` call. In component-level Storybook testing, each story renders a partial document tree with intentionally isolated heading hierarchies, so this scan produces spurious console errors that drown out real test failures. The scan is also a small but avoidable cost in production. This fork removes the **automatic** runtime scan while keeping the `checkHeadingLevels(headings)` function as an exported utility so callers can run the check explicitly when they control a full document tree.
+>
+> **Changes from upstream:**
+> - Removed `setTimeout(checkHeadingLevelsDom, CHECK_AFTER_MS)` from `<H>` and `useLevel()`
+> - Removed the private `checkHeadingLevelsDom` function and `CHECK_AFTER_MS` constant
+> - `checkHeadingLevels(headings)` remains exported for explicit use
+> - Package renamed to `@enciv/react-accessible-headings`; version `4.1.1-enciv.1` tracks upstream `4.1.1`
+
+---
+
 # react-accessible-headings
 
 ## Why?

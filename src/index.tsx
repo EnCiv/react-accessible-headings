@@ -56,8 +56,6 @@ export function H({
     .filter(Boolean)
     .join(' ');
 
-  setTimeout(checkHeadingLevelsDom, CHECK_AFTER_MS);
-
   // couldn't have JSX syntax, because ts throws
   // "Property 'children' does not exist on type 'IntrinsicAttributes'"
   return createElement(
@@ -78,22 +76,12 @@ function levelRange(level: number): number {
 
 export function useLevel(): number {
   const context = useContext(HeadingsContext);
-  setTimeout(checkHeadingLevelsDom, CHECK_AFTER_MS);
   return levelRange(context.level);
 }
 
 export function useHClassName(): string {
   const context = useContext(HeadingsContext);
   return context.hClassName || '';
-}
-
-function checkHeadingLevelsDom() {
-  if (typeof window === 'undefined') return; // No need to run during SSR
-  checkHeadingLevels(
-    Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6')).map((elm) =>
-      parseFloat(elm.tagName.substring(1)),
-    ),
-  );
 }
 
 export function checkHeadingLevels(headings: number[]): number[] {
@@ -123,5 +111,3 @@ function getBadHeadings(headings: number[]): number[] {
 }
 
 const MAXIMUM_LEVEL = 6;
-
-const CHECK_AFTER_MS = 1; // used in setTimeout and browsers will typically clamp this to ~5ms

@@ -1,7 +1,7 @@
 {
-  "name": "react-accessible-headings",
-  "version": "4.1.1",
-  "description": "Accessible dynamic H1, H2, that will adjust for accessibility reasons! WCAG ARIA",
+  "name": "@enciv/react-accessible-headings",
+  "version": "4.1.1-enciv.1",
+  "description": "Accessible dynamic H1, H2, that will adjust for accessibility reasons! WCAG ARIA. Fork of react-accessible-headings by Matthew Holloway (springload) — runtime heading-level check removed.",
   "main": "./build/index.js",
   "scripts": {
     "build": "tsc",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/springload/react-accessible-headings/"
+    "url": "https://github.com/EnCiv/react-accessible-headings/"
   },
   "keywords": [
     "react",
